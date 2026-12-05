@@ -136,13 +136,27 @@ function cpgwip_cron_schedules( $schedules ) {
 add_action( 'cpgwip_sync', 'cpgwip_run_sync' );
 
 /**
- * Re-check unpaid orders.
+ * Whether the store owner switched the payment method on.
+ *
+ * @return bool
+ */
+function cpgwip_enabled() {
+	$settings = get_option( 'woocommerce_cpgwip_crypto_settings', array() );
+	return is_array( $settings ) && isset( $settings['enabled'] ) && 'yes' === $settings['enabled'];
+}
+
+/**
+ * Re-check unpaid orders. Does nothing (and contacts nobody) unless the
+ * payment method is switched on and set up.
  *
  * @return void
  */
 function cpgwip_run_sync() {
+	if ( ! cpgwip_enabled() ) {
+		return;
+	}
 	$gateway = cpgwip_gateway();
-	if ( $gateway ) {
+	if ( $gateway && 'yes' === $gateway->enabled && $gateway->configured() ) {
 		$gateway->sync_open_orders();
 	}
 }
@@ -150,12 +164,19 @@ function cpgwip_run_sync() {
 add_action( 'init', 'cpgwip_schedule' );
 
 /**
- * Make sure the re-check runs.
+ * Run the re-check only while the payment method is switched on.
  *
  * @return void
  */
 function cpgwip_schedule() {
-	if ( ! wp_next_scheduled( 'cpgwip_sync' ) ) {
+	$next = wp_next_scheduled( 'cpgwip_sync' );
+	if ( ! cpgwip_enabled() ) {
+		if ( $next ) {
+			wp_clear_scheduled_hook( 'cpgwip_sync' );
+		}
+		return;
+	}
+	if ( ! $next ) {
 		wp_schedule_event( time() + 300, 'cpgwip_5min', 'cpgwip_sync' );
 	}
 }

@@ -38,7 +38,7 @@ class CPGWIP_Api {
 		$url     = self::base() . '/api/v1/reseller/' . $path;
 		$headers = array(
 			'Accept'     => 'application/json',
-			'User-Agent' => 'crypto-payment-gateway-with-instant-payouts/' . CPGWIP_VERSION . '; ' . home_url( '/' ),
+			'User-Agent' => 'crypto-payment-gateway-with-instant-payouts/' . CPGWIP_VERSION,
 		);
 		if ( '' !== $secret ) {
 			$headers['X-Reseller-Secret'] = $secret;
@@ -73,17 +73,22 @@ class CPGWIP_Api {
 	/**
 	 * Wallets the service can pay out to: coin/network => minimum payout (USD).
 	 * Cached for 12 hours; a short built-in list if the service is unreachable.
+	 * The service is only asked when $fetch is true, which the gateway passes
+	 * on its own settings screen; everywhere else (checkout, cron) the cached
+	 * or built-in list is used, so nothing is sent before the store owner
+	 * opens the settings.
 	 *
+	 * @param bool $fetch Ask the service when nothing is cached.
 	 * @return array
 	 */
-	public static function payout_pairs() {
+	public static function payout_pairs( $fetch = false ) {
 		$cached = get_transient( 'cpgwip_payout_pairs' );
 		if ( is_array( $cached ) && $cached ) {
 			return $cached;
 		}
 		$pairs = array();
-		$data  = self::request( 'GET', 'pairs' );
-		if ( ! is_wp_error( $data ) && ! empty( $data['payout'] ) && is_array( $data['payout'] ) ) {
+		$data  = $fetch ? self::request( 'GET', 'pairs' ) : null;
+		if ( is_array( $data ) && ! empty( $data['payout'] ) && is_array( $data['payout'] ) ) {
 			foreach ( $data['payout'] as $p ) {
 				if ( empty( $p['coin'] ) || empty( $p['network'] ) ) {
 					continue;

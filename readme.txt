@@ -16,7 +16,7 @@ Crypto Payment Gateway with Instant Payouts lets your WooCommerce store accept c
 
 **No account. No approval. No waiting.** Install the plugin, enter your email and the wallet you want to be paid to, and you can take payments the same minute. There is no sign-up form, no identity check and no application to wait on.
 
-**Your money goes straight to your wallet.** Every payment is paid out to the wallet you set, automatically. You don't log in anywhere to ask for a payout.
+**Your money goes straight to your wallet.** Payments are paid out to the wallet you set, automatically, once they are confirmed. Very small amounts wait until they reach the minimum payout for your coin (usually a couple of dollars), then go out together. You don't log in anywhere to ask for a payout.
 
 = What your customers get =
 
@@ -28,8 +28,9 @@ Crypto Payment Gateway with Instant Payouts lets your WooCommerce store accept c
 
 = What you get =
 
-* Payments sent on to your own wallet automatically (USDC, Bitcoin, Ethereum, Litecoin, Solana and more).
-* One clear fee: 7% per payment. You choose whether the customer pays it on top or you pay it.
+* Payments sent on to your own wallet automatically (USDC, Bitcoin, Ethereum, Litecoin, Solana and more), small amounts once they reach your coin's minimum payout.
+* Our service fee: 7% per payment. You choose whether the customer pays it on top or you pay it.
+* The payout to your wallet carries the network's transaction fee, taken from the amount sent.
 * Orders marked paid by themselves as soon as the payment is confirmed.
 * Part payments handled for you: the order notes say exactly what arrived, and an order paid short is put on hold for you to decide.
 * Works with any store currency that has an exchange rate, from $5 to $10,000 per order (or the same in your currency).
@@ -60,7 +61,7 @@ Each payment is sent on to your wallet automatically once it is confirmed. Very 
 
 = What does it cost? =
 
-7% of each payment. In the settings you choose whether the customer pays it on top of the order or it comes out of your payout. 
+Our service fee is 7% of each payment. In the settings you choose whether the customer pays it on top of the order or it comes out of your payout.  The payout to your wallet carries the network's transaction fee, taken from the amount sent.
 
 = Which wallet can I be paid to? =
 
@@ -91,7 +92,9 @@ What is sent, and when:
 * **When a customer places an order** with this payment method, your store sends the payment service: the order number, the order total and currency, your email (to keep your payments together; never shown to customers), the wallet address and coin you set for payouts, who pays the service fee, and your store's addresses for the return page and payment notices.
 * **While a payment is open**, your store asks the payment service for its status (when the payment notice arrives, when the customer comes back, and every few minutes for open orders of the last two days).
 * **On the payment page**, the customer's browser loads the coins and networks, the deposit address and the payment status straight from cryptopayr.com. Only the payment number and the chosen coin and network are sent.
-* **When you open the settings**, your store asks the payment service which coins and networks payouts can go to.
+* **When you open this payment method's settings**, your store asks the payment service which coins and networks payouts can go to.
+
+Nothing is sent before you open the settings or switch the payment method on. While it is switched off, the plugin contacts nobody.
 
 The payment service sends your store a payment notice when a payment arrives. Each notice is signed, and your store checks the payment with the service before it changes an order.
 

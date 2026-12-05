@@ -69,7 +69,7 @@ class CPGWIP_Gateway extends WC_Payment_Gateway {
 	 * @return void
 	 */
 	public function init_form_fields() {
-		$pairs   = CPGWIP_Api::payout_pairs();
+		$pairs   = CPGWIP_Api::payout_pairs( self::on_settings_screen() );
 		$options = array( '' => __( 'Choose a coin and network…', 'crypto-payment-gateway-with-instant-payouts' ) );
 		foreach ( $pairs as $key => $p ) {
 			$options[ $key ] = $p['min'] > 0
@@ -101,7 +101,7 @@ class CPGWIP_Gateway extends WC_Payment_Gateway {
 			'payout_title'       => array(
 				'title'       => __( 'Where your money goes', 'crypto-payment-gateway-with-instant-payouts' ),
 				'type'        => 'title',
-				'description' => __( 'Every payment is sent on to your own wallet automatically. No account, no sign-up and no waiting for approval.', 'crypto-payment-gateway-with-instant-payouts' ),
+				'description' => __( 'Payments are sent on to your own wallet automatically. Very small amounts wait until they reach the minimum payout for your coin, then go out together. No account, no sign-up and no waiting for approval.', 'crypto-payment-gateway-with-instant-payouts' ),
 			),
 			'email'              => array(
 				'title'       => __( 'Your email', 'crypto-payment-gateway-with-instant-payouts' ),
@@ -156,6 +156,19 @@ class CPGWIP_Gateway extends WC_Payment_Gateway {
 				'default' => 'no',
 			),
 		);
+	}
+
+	/**
+	 * Whether this request is this gateway's own settings screen in the admin.
+	 *
+	 * @return bool
+	 */
+	public static function on_settings_screen() {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only screen check.
+		$page    = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		$section = isset( $_GET['section'] ) ? sanitize_key( wp_unslash( $_GET['section'] ) ) : '';
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		return is_admin() && 'wc-settings' === $page && 'cpgwip_crypto' === $section && current_user_can( 'manage_woocommerce' );
 	}
 
 	/**
@@ -650,5 +663,5 @@ class CPGWIP_Gateway extends WC_Payment_Gateway {
  * @return string
  */
 function cpgwip_method_description() {
-	return __( 'Bitcoin, USDT, Ethereum and 100+ coins, paid on your own store: customers pick a coin and network and get a QR code, the address and the exact amount to send. No account needed, and every payment is sent on to your wallet automatically.', 'crypto-payment-gateway-with-instant-payouts' );
+	return __( 'Bitcoin, USDT, Ethereum and 100+ coins, paid on your own store: customers pick a coin and network and get a QR code, the address and the exact amount to send. No account needed, and payments are sent on to your wallet automatically.', 'crypto-payment-gateway-with-instant-payouts' );
 }
