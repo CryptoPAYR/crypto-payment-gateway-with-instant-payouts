@@ -1,0 +1,192 @@
+/* On-site crypto payment page. Scoped to .cpgwip-* and neutral, so it
+ * follows the store's theme (colours, fonts, buttons). */
+.cpgwip-pay {
+	margin: 1.5em 0;
+}
+.cpgwip-card {
+	max-width: 560px;
+	padding: 24px;
+	border: 1px solid rgba( 128, 128, 128, 0.28 );
+	border-radius: 14px;
+	background: rgba( 128, 128, 128, 0.04 );
+	box-sizing: border-box;
+}
+.cpgwip-title {
+	margin: 0 0 16px;
+	font-size: 1.25em;
+}
+.cpgwip-label {
+	display: block;
+	margin: 14px 0 6px;
+	font-size: 0.8em;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	opacity: 0.7;
+}
+.cpgwip-select {
+	width: 100%;
+	padding: 10px 12px;
+	font-size: 1em;
+	border: 1px solid rgba( 128, 128, 128, 0.4 );
+	border-radius: 8px;
+	background: transparent;
+	color: inherit;
+	box-sizing: border-box;
+}
+.cpgwip-select option {
+	color: #111;
+}
+.cpgwip-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.cpgwip-row .cpgwip-select {
+	flex: 1;
+}
+.cpgwip-ico {
+	width: 22px;
+	height: 22px;
+	flex: 0 0 22px;
+	border-radius: 50%;
+}
+.cpgwip-ico-txt {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 8px;
+	font-weight: 700;
+	background: rgba( 128, 128, 128, 0.18 );
+}
+.cpgwip-coinico {
+	display: inline-flex;
+}
+.cpgwip-hint {
+	margin: 8px 0 0;
+	font-size: 0.85em;
+	opacity: 0.75;
+}
+.cpgwip-btn {
+	margin-top: 18px;
+	width: 100%;
+}
+.cpgwip-dep {
+	display: flex;
+	gap: 20px;
+	align-items: flex-start;
+}
+.cpgwip-qr {
+	flex: 0 0 170px;
+	width: 170px;
+	padding: 8px;
+	background: #fff;
+	border-radius: 10px;
+	box-sizing: border-box;
+}
+.cpgwip-qr svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.cpgwip-depmain {
+	flex: 1;
+	min-width: 0;
+}
+.cpgwip-depmain .cpgwip-label:first-child {
+	margin-top: 0;
+}
+.cpgwip-copyline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+.cpgwip-mono {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.cpgwip-big {
+	font-size: 1.35em;
+	font-weight: 700;
+}
+.cpgwip-addr {
+	word-break: break-all;
+	font-size: 0.92em;
+}
+.cpgwip-copy {
+	padding: 3px 10px;
+	font-size: 0.8em;
+	line-height: 1.6;
+	border: 1px solid rgba( 128, 128, 128, 0.45 );
+	border-radius: 999px;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+.cpgwip-timer {
+	margin-top: 14px;
+	font-size: 0.9em;
+	font-variant-numeric: tabular-nums;
+}
+.cpgwip-status {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 14px;
+	padding: 12px 14px;
+	border-radius: 10px;
+	background: rgba( 128, 128, 128, 0.08 );
+	font-weight: 600;
+}
+.cpgwip-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #f5a524;
+	animation: cpgwip-pulse 1.4s ease-in-out infinite;
+}
+@keyframes cpgwip-pulse {
+	50% {
+		opacity: 0.3;
+	}
+}
+.cpgwip-msg {
+	margin: 0 0 8px;
+}
+.cpgwip-msg-ok {
+	color: #12855b;
+	font-weight: 600;
+}
+.cpgwip-msg-bad {
+	color: #c0392b;
+}
+.cpgwip-msg-warn {
+	margin-top: 12px;
+	padding: 10px 12px;
+	border-radius: 8px;
+	background: rgba( 245, 165, 36, 0.15 );
+}
+.cpgwip-link {
+	margin-top: 14px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+	font-size: 0.9em;
+}
+@media ( max-width: 520px ) {
+	.cpgwip-dep {
+		flex-direction: column;
+		align-items: center;
+	}
+	.cpgwip-depmain {
+		width: 100%;
+	}
+}
+@media ( prefers-reduced-motion: reduce ) {
+	.cpgwip-dot {
+		animation: none;
+	}
+}
